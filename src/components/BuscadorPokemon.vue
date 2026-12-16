@@ -25,12 +25,20 @@
             cargando.value = false;
         }
     }
+
+    function nuevaBusqueda() {
+        pantalla.value = 'formulario';
+        textoBusqueda.value = '';
+        resultado.value = null;
+        error.value = '';
+    }
 </script>
 
 <template>
     <h1>Buscador de Pokémon</h1>
 
     <div v-if="pantalla === 'formulario'">
+        <p v-if="error" style="color: red">{{ error }}</p>
         <form @submit.prevent="buscar">
             <input 
                 type="text"
@@ -43,7 +51,8 @@
     </div>    
 
     <div v-else-if="pantalla === 'cargando'">
-        <p>Pantalla de cargando</p>
+        <img src="/espera.gif" alt="Cargando...">
+        <p>Buscando "{{ textoBusqueda }}"...</p>
     </div>
 
     <div v-else-if="pantalla === 'resultado'">
@@ -53,5 +62,7 @@
 
         <p>Altura: {{ resultado.height }}</p>
         <p>Peso: {{ resultado.weight }}</p>
+
+        <button @click="nuevaBusqueda">Nueva búsqueda</button>
     </div>
 </template>
